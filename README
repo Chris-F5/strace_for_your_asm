@@ -1,0 +1,15 @@
+strace -n --decode-fds -v <cmd>
+is a usefull command. Especially `-n` to show syscall number.
+
+<prefix>/include/asm-generic OR <prefix>/include/bits
+Is part of kernel headers. If you want to know the binary values corresponding
+to a symbol seen in an strace, you can grep for it here.
+
+man 2 <syscall>
+is usefull for finding out more about a specific syscall
+
+man 2 syscall
+will show you the ABI syscall calling conventions.
+
+strace -e trace=network -e read=all -e write=all --strings-in-hex
+can show you hex packets transfered over newtwork
